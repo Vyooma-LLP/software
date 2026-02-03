@@ -2,6 +2,7 @@ import { Activity, AlertTriangle, CheckCircle, FileText, TrendingUp, Sun, Shield
 import { Card } from '@/core/ui/card';
 import { Badge } from '@/core/ui/badge';
 import { useNavigate } from 'react-router-dom';
+import { SURFACE, COLORS } from '../theme/constants';
 
 export function ClientDashboard() {
     const navigate = useNavigate();
@@ -50,7 +51,7 @@ export function ClientDashboard() {
                     {/* ROW 2: Vyooma Benefits + Monthly Trend */}
                     <div className="grid grid-cols-2 gap-4">
                         {/* Vyooma Benefits - BLUE HIGHLIGHT */}
-                        <Card className="bg-gradient-to-br from-[#2d4a7c] to-[#1e3557] border-blue-900/20 rounded-[1.5rem] p-4 shadow-lg text-white">
+                        <Card className={`bg-gradient-to-br ${COLORS.blueGradient} border-blue-900/20 rounded-[1.5rem] p-4 shadow-lg text-white`}>
                             <div className="flex items-center gap-2 mb-3">
                                 <TrendingUp className="w-4 h-4 text-blue-300" />
                                 <h4 className="text-sm font-black">Benefits with Vyooma</h4>
@@ -84,7 +85,7 @@ export function ClientDashboard() {
                         </Card>
 
                         {/* Monthly Savings Trend */}
-                        <Card className="bg-white/95 border-[#d3ccb5]/40 rounded-[1.5rem] p-4 shadow-md">
+                        <Card className={SURFACE.card + " p-4"}>
                             <div className="flex items-center justify-between mb-3">
                                 <h4 className="text-sm font-black text-[#2a261c]">Monthly Savings</h4>
                                 <Badge className="text-[7px] bg-green-100 text-green-700 border-green-200">+24%</Badge>
@@ -101,7 +102,7 @@ export function ClientDashboard() {
                                     <div key={i} className="flex-1 flex flex-col items-center gap-1.5 group cursor-pointer">
                                         <div className="relative w-full flex flex-col items-center">
                                             <div
-                                                className="w-full bg-gradient-to-t from-[#2d4a7c] to-[#4a6fa8] rounded-t-md transition-all hover:from-[#1e3557] hover:to-[#2d4a7c] shadow-sm"
+                                                className={`w-full bg-gradient-to-t ${COLORS.chartBlue} rounded-t-md transition-all hover:${COLORS.blueGradientHover} shadow-sm`}
                                                 style={{ height: `${bar.height}px` }}
                                             />
                                             <div className="absolute -top-7 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-[#2a261c] text-white text-[7px] font-bold px-2 py-1 rounded whitespace-nowrap z-10 shadow-lg">
@@ -116,7 +117,7 @@ export function ClientDashboard() {
                     </div>
 
                     {/* ROW 3: Plant Health Overview */}
-                    <Card className="bg-white/95 border-[#d3ccb5]/40 rounded-[1.5rem] p-4 shadow-md">
+                    <Card className={SURFACE.card + " p-4"}>
                         <div className="flex items-start justify-between mb-3">
                             <div>
                                 <h3 className="text-sm font-black text-[#2a261c]">Plant Health Overview</h3>
@@ -166,7 +167,7 @@ export function ClientDashboard() {
                 <div className="col-span-4 grid grid-rows-[1fr_auto] gap-4 h-full">
 
                     {/* Site Performance */}
-                    <Card className="bg-white/95 border-[#d3ccb5]/40 rounded-[1.5rem] p-4 shadow-md">
+                    <Card className={SURFACE.card + " p-4"}>
                         <h3 className="text-sm font-black text-[#2a261c] mb-3">Site Performance</h3>
 
                         <div className="space-y-2.5">
@@ -215,7 +216,7 @@ export function ClientDashboard() {
                     </Card>
 
                     {/* Quick Actions */}
-                    <Card className="bg-white/95 border-[#d3ccb5]/40 rounded-[1.5rem] p-4 shadow-md">
+                    <Card className={SURFACE.card + " p-4"}>
                         <h3 className="text-sm font-black text-[#2a261c] mb-3">Quick Actions</h3>
                         <div className="space-y-2">
                             <button onClick={() => navigate('/client/reports')} className="w-full p-2.5 bg-white/60 hover:bg-white rounded-lg text-left transition-colors group">

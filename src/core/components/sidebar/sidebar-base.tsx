@@ -20,9 +20,9 @@ export function SidebarBase({
     return (
         <aside
             className={cn(
-                "h-full flex flex-col",
-                "bg-white/95 border border-[#d3ccb5]/40 rounded-lg shadow-md",
-                "transition-all duration-300 z-50",
+                "h-full flex flex-col transition-all duration-300 z-50",
+                "h-full flex flex-col transition-all duration-300 z-50",
+                "bg-white border border-[#d3ccb5]/40 rounded-lg shadow-md", // Solid White Override
                 isExpanded ? "w-sidebar" : "w-20",
                 className
             )}

@@ -1,10 +1,11 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { MapPin, Battery, Calendar, Plus } from 'lucide-react';
-import { MOCK_ASSETS } from '@/core/data/mock-assets';
-import { Button } from '@/core/ui/button';
 import { Card, CardContent } from '@/core/ui/card';
 import { Badge } from '@/core/ui/badge';
+import { Button } from '@/core/ui/button';
+import { MOCK_ASSETS } from '@/core/data/mock-assets';
+import { SURFACE } from '../theme/constants';
 import { EmptyState } from '@/core/components/empty-state';
 import { GridSkeleton } from '@/core/components/skeletons';
 
@@ -33,7 +34,7 @@ export default function ClientPortfolio() {
                         <Card
                             key={asset.id}
                             variant="default"
-                            className="group cursor-pointer bg-white/95 border-[#d3ccb5]/40 hover:bg-white shadow-md hover:shadow-lg hover:translate-y-[-2px] transition-all overflow-hidden rounded-[1.5rem]"
+                            className={`group cursor-pointer hover:bg-white shadow-md hover:shadow-lg hover:translate-y-[-2px] transition-all overflow-hidden rounded-[1.5rem] ${SURFACE.card}`}
                             onClick={() => navigate(`/client/sites/${asset.id}`)}
                         >
                             {/* Image Placeholder */}

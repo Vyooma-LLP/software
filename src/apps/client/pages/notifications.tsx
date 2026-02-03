@@ -1,7 +1,8 @@
 import { Bell, Shield, Clock } from 'lucide-react';
-import { MOCK_NOTIFICATIONS } from '@/core/data/mock-user';
 import { Card, CardContent } from '@/core/ui/card';
 import { Button } from '@/core/ui/button';
+import { MOCK_NOTIFICATIONS } from '@/core/data/mock-user';
+import { SURFACE } from '../theme/constants';
 
 export default function ClientNotifications() {
     return (
@@ -9,7 +10,7 @@ export default function ClientNotifications() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 h-full">
                 {/* Notification Settings */}
                 <div className="lg:col-span-4 space-y-4">
-                    <Card className="bg-white/95 border-[#d3ccb5]/40 rounded-[1.5rem] shadow-md">
+                    <Card className={SURFACE.card}>
                         <CardContent className="p-5">
                             <h3 className="text-base font-black mb-4 flex items-center gap-2 text-[#2a261c]">
                                 <Bell size={16} />
@@ -39,7 +40,7 @@ export default function ClientNotifications() {
                 </div>
 
                 {/* Notification History */}
-                <Card className="lg:col-span-8 flex flex-col bg-white/95 border-[#d3ccb5]/40 rounded-[1.5rem] shadow-md">
+                <Card className={`lg:col-span-8 flex flex-col ${SURFACE.card}`}>
                     <CardContent className="p-5 flex flex-col h-full">
                         <h3 className="text-base font-black mb-5 flex items-center gap-2 text-[#2a261c]">
                             <Clock size={16} />

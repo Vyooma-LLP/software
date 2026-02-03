@@ -1,7 +1,8 @@
-import { Home, FileText, Activity, User, Settings, LogOut, Bell } from 'lucide-react';
-import { useLocation, useNavigate } from 'react-router-dom';
 import { SidebarIconOnly } from '@/core/components/sidebar/sidebar-icon-only';
 import { SidebarNavItem } from '@/core/components/sidebar/sidebar-item';
+import { Home, FileText, User, Bell, Settings, LogOut, Activity } from 'lucide-react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { COLORS } from '../theme/constants';
 
 export function ClientSidebar() {
     const navigate = useNavigate();
@@ -60,7 +61,7 @@ export function ClientSidebar() {
     return (
         <SidebarIconOnly
             logo={
-                <div className="w-12 h-12 bg-gradient-to-br from-[#2d4a7c] to-[#1e3557] rounded-xl flex items-center justify-center shadow-lg relative overflow-hidden group cursor-pointer">
+                <div className={`w-12 h-12 bg-gradient-to-br ${COLORS.blueGradient} rounded-xl flex items-center justify-center shadow-lg relative overflow-hidden group cursor-pointer`}>
                     <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                     <div className="w-6 h-6 bg-white rounded-lg relative z-10" />
                 </div>
