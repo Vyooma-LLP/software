@@ -1,4 +1,4 @@
-import React from 'react'
+import { lazy, Suspense, StrictMode } from 'react'
 import ReactDOM from 'react-dom/client'
 import { createBrowserRouter, RouterProvider, Navigate } from 'react-router-dom'
 import { ErrorBoundary } from '@/core/components/error-boundary'
@@ -7,29 +7,29 @@ import './index.css'
 import { SkipToContent } from '@/core/components/skip-link'
 
 // Layouts (Lazy)
-const PilotLayout = React.lazy(() => import('@/apps/pilot/layout'))
-const ClientLayout = React.lazy(() => import('@/apps/client/layout'))
-const AdminLayout = React.lazy(() => import('@/apps/admin/layout'))
+const PilotLayout = lazy(() => import('@/apps/pilot/layout'))
+const ClientLayout = lazy(() => import('@/apps/client/layout'))
+const AdminLayout = lazy(() => import('@/apps/admin/layout'))
 
 // Pages (Lazy)
-const PilotDashboard = React.lazy(() => import('@/apps/pilot/pages/dashboard'))
-const JobExecution = React.lazy(() => import('@/apps/pilot/pages/job-execution'))
-const AdminDashboard = React.lazy(() => import('@/apps/admin/pages/dashboard'))
-const OpsDashboard = React.lazy(() => import('@/apps/admin/pages/ops'))
-const UserManagement = React.lazy(() => import('@/apps/admin/pages/users'))
-const AssetManager = React.lazy(() => import('@/apps/admin/pages/assets'))
-const AdminSettings = React.lazy(() => import('@/apps/admin/pages/settings'))
-const ClientPortfolio = React.lazy(() => import('@/apps/client/pages/portfolio'))
-const ClientSiteView = React.lazy(() => import('@/apps/client/pages/site-view'))
-const ClientProfile = React.lazy(() => import('@/apps/client/pages/profile'))
-const ClientSettings = React.lazy(() => import('@/apps/client/pages/settings'))
-const ClientBooking = React.lazy(() => import('@/apps/client/pages/booking'))
-const ClientReports = React.lazy(() => import('@/apps/client/pages/reports'))
-const ClientNotifications = React.lazy(() => import('@/apps/client/pages/notifications'))
-const ErrorPage = React.lazy(() => import('@/core/components/error-page'))
+const PilotDashboard = lazy(() => import('@/apps/pilot/pages/dashboard'))
+const JobExecution = lazy(() => import('@/apps/pilot/pages/job-execution'))
+const AdminDashboard = lazy(() => import('@/apps/admin/pages/dashboard'))
+const OpsDashboard = lazy(() => import('@/apps/admin/pages/ops'))
+const UserManagement = lazy(() => import('@/apps/admin/pages/users'))
+const AssetManager = lazy(() => import('@/apps/admin/pages/assets'))
+const AdminSettings = lazy(() => import('@/apps/admin/pages/settings'))
+const ClientPortfolio = lazy(() => import('@/apps/client/pages/portfolio'))
+const ClientSiteView = lazy(() => import('@/apps/client/pages/site-view'))
+const ClientProfile = lazy(() => import('@/apps/client/pages/profile'))
+const ClientSettings = lazy(() => import('@/apps/client/pages/settings'))
+const ClientBooking = lazy(() => import('@/apps/client/pages/booking'))
+const ClientReports = lazy(() => import('@/apps/client/pages/reports'))
+const ClientNotifications = lazy(() => import('@/apps/client/pages/notifications'))
+const ErrorPage = lazy(() => import('@/core/components/error-page'))
 
 // Named export lazy loading helper
-const ClientDashboard = React.lazy(() => import('@/apps/client/components/dashboard').then(m => ({ default: m.ClientDashboard })))
+const ClientDashboard = lazy(() => import('@/apps/client/components/dashboard').then(m => ({ default: m.ClientDashboard })))
 
 const LoadingFallback = () => (
     <div className="h-screen w-full flex items-center justify-center bg-background">
@@ -52,11 +52,11 @@ const router = createBrowserRouter([
                 </div>
             </div>
         ),
-        errorElement: <React.Suspense fallback={<LoadingFallback />}><ErrorPage /></React.Suspense>
+        errorElement: <Suspense fallback={<LoadingFallback />}><ErrorPage /></Suspense>
     },
     {
         path: "/pilot",
-        element: <React.Suspense fallback={<LoadingFallback />}><PilotLayout /></React.Suspense>,
+        element: <Suspense fallback={<LoadingFallback />}><PilotLayout /></Suspense>,
         children: [
             { index: true, element: <Navigate to="/pilot/dashboard" replace /> },
             { path: "dashboard", element: <PilotDashboard /> },
@@ -65,10 +65,10 @@ const router = createBrowserRouter([
     },
     {
         path: "/client",
-        element: <React.Suspense fallback={<LoadingFallback />}><ClientLayout /></React.Suspense>,
+        element: <Suspense fallback={<LoadingFallback />}><ClientLayout /></Suspense>,
         children: [
             { index: true, element: <Navigate to="/client/dashboard" replace /> },
-            { path: "dashboard", element: <React.Suspense fallback={<LoadingFallback />}><ClientDashboard /></React.Suspense> },
+            { path: "dashboard", element: <Suspense fallback={<LoadingFallback />}><ClientDashboard /></Suspense> },
             { path: "portfolio", element: <ClientPortfolio /> },
             { path: "profile", element: <ClientProfile /> },
             { path: "settings", element: <ClientSettings /> },
@@ -81,7 +81,7 @@ const router = createBrowserRouter([
     },
     {
         path: "/admin",
-        element: <React.Suspense fallback={<LoadingFallback />}><AdminLayout /></React.Suspense>,
+        element: <Suspense fallback={<LoadingFallback />}><AdminLayout /></Suspense>,
         children: [
             { index: true, element: <Navigate to="/admin/dashboard" replace /> },
             { path: "dashboard", element: <AdminDashboard /> },
@@ -94,9 +94,9 @@ const router = createBrowserRouter([
 ])
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
-    <React.StrictMode>
+    <StrictMode>
         <ErrorBoundary name="Global App Shell">
             <RouterProvider router={router} />
         </ErrorBoundary>
-    </React.StrictMode>,
+    </StrictMode>,
 )

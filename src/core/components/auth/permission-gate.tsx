@@ -1,14 +1,14 @@
-import React from 'react';
+import { ReactNode } from 'react';
 import { AlertCircle } from 'lucide-react';
 import { cn } from '@/core/lib/utils';
 
 export type UserRole = 'admin' | 'pilot' | 'client' | 'demo';
 
 interface PermissionGateProps {
-    children: React.ReactNode;
+    children: ReactNode;
     allowedRoles: UserRole[];
     currentRole: UserRole;
-    fallback?: React.ReactNode;
+    fallback?: ReactNode;
     className?: string;
     showWarning?: boolean;
 }

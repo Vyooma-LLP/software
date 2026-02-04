@@ -1,4 +1,4 @@
-import React from 'react';
+
 
 export function SkipToContent({ targetId = 'main-content' }: { targetId?: string }) {
     return (

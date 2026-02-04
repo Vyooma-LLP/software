@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { Plane, MapPin, Clock, ArrowRight, Sun, Wind, CloudRain, CheckCircle2 } from 'lucide-react';
 import { Button } from '@/core/ui/button';
-import { Card, CardContent } from '@/core/ui/card';
+
 import { Badge } from '@/core/ui/badge';
 
 import { useNotify } from '@/core/hooks/use-notify';
